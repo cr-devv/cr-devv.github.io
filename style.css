@@ -1,0 +1,46 @@
+/* --- Estilos Generales --- */
+body {
+  background-color: #f0f2f5;
+}
+
+/* --- Botón Login Personalizado (de login.html) --- */
+.btn-custom-primary {
+  background-color: #34495e;
+  border-color: #34495e;
+  color: white; 
+}
+
+.btn-custom-primary:hover {
+  background-color: #2c3e50;
+  border-color: #2c3e50;
+  color: white;
+}
+
+/* --- Botón Flotante (de gestion.html y recordatorios.html) --- */
+.btn-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 24px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  
+  /* Centramos el icono (+) DENTRO del CSS */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Tarjeta "Añadir Miembro" (de familia.html) --- */
+.card-add {
+  border: 2px dashed #adb5bd; /* Borde gris punteado */
+  color: #adb5bd;
+  transition: all 0.3s ease; /* Transición suave */
+}
+.card-add:hover {
+  border-color: #0d6efd; /* Borde azul al pasar el mouse */
+  color: #0d6efd;
+  background-color: #f8f9fa;
+}

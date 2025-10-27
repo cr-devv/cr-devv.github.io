@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediFamily Track - Grupo Familiar</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="dashboard.html">
+        <img src="logo.png" alt="MediFamily Track Logo" width="45" height="auto" class="d-inline-block align-middle me-2">
+        MediFamily Track
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="login.html">
+              <i class="bi bi-box-arrow-right me-1"></i>Cerrar Sesión
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+
+    <div class="mb-4">
+      <a href="dashboard.html" class="text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Volver al Dashboard</a>
+      <h2 class="mt-2">Gestionar Grupo Familiar</h2>
+      <p class="lead text-muted">Añade o edita los perfiles de tus dependientes.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body d-flex align-items-center">
+            <i class="bi bi-person-circle fs-1 me-3 text-primary"></i>
+            <div>
+              <h5 class="card-title mb-0">María Pérez</h5>
+              <p class="card-text text-muted mb-0">Rol: Administrador (Yo)</p>
+              <a href="#" class="btn btn-sm btn-outline-primary mt-2">Editar Perfil</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body d-flex align-items-center">
+            <i class="bi bi-person-circle fs-1 me-3 text-muted"></i>
+            <div>
+              <h5 class="card-title mb-0">Juan Pérez</h5>
+              <p class="card-text text-muted mb-0">Rol: Dependiente (Hijo)</p>
+              <a href="#" class="btn btn-sm btn-outline-primary mt-2">Editar Perfil</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body d-flex align-items-center">
+            <i class="bi bi-person-circle fs-1 me-3 text-muted"></i>
+            <div>
+              <h5 class="card-title mb-0">Ana González</h5>
+              <p class="card-text text-muted mb-0">Rol: Dependiente (Madre)</p>
+              <a href="#" class="btn btn-sm btn-outline-primary mt-2">Editar Perfil</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <a href="#" class="card card-add h-100 text-decoration-none" data-bs-toggle="modal" data-bs-target="#addMemberModal">
+          <div class="card-body d-flex flex-column align-items-center justify-content-center">
+            <i class="bi bi-plus-lg fs-1"></i>
+            <h5 class="mt-2">Añadir Miembro</h5>
+          </div>
+        </a>
+      </div>
+
+    </div> </div> <div class="modal fade" id="addMemberModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        
+        <div class="modal-header">
+          <h5 class="modal-title">Añadir Nuevo Miembro Familiar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form>
+            
+            <div class="mb-3">
+              <label class="form-label">Nombre Completo</label>
+              <input type="text" class="form-control" placeholder="Nombre y Apellido">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Fecha de Nacimiento</label>
+              <input type="date" class="form-control">
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label">Rol o Parentesco</label>
+              <select class="form-select">
+                <option selected>Seleccionar...</option>
+                <option value="1">Hijo/a</option>
+                <option value="2">Padre / Madre</option>
+                <option value="3">Cónyuge</option>
+                <option value="4">Otro</option>
+              </select>
+            </div>
+            
+            <hr>
+            <p class="small text-muted">Opcional: Si este miembro es un adulto, puedes invitarlo a gestionar su propio perfil.</p>
+            
+            <div class="mb-3">
+              <label class="form-label">Email (Opcional)</label>
+              <input type="email" class="form-control" placeholder="correo@ejemplo.com">
+            </div>
+
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary">Guardar Miembro</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
