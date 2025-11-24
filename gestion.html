@@ -1,21 +1,25 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MediFamily Track - Gestionar</title>
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
- 
+
 </head>
+
 <body>
 
   <nav class="navbar navbar-expand-lg bg-white shadow-sm">
     <div class="container-fluid">
       <a class="navbar-brand" href="dashboard.html">
-        <img src="logo.png" alt="MediFamily Track Logo" width="45" height="auto" class="d-inline-block align-middle me-2">
+        <img src="logo.png" alt="MediFamily Track Logo" width="45" height="auto"
+          class="d-inline-block align-middle me-2">
         MediFamily Track
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
@@ -43,12 +47,14 @@
 
     <ul class="nav nav-tabs" id="gestionTabs" role="tablist">
       <li class="nav-item" role="presentation">
-        <button class="nav-link active" id="consultas-tab" data-bs-toggle="tab" data-bs-target="#consultas-pane" type="button">
+        <button class="nav-link active" id="consultas-tab" data-bs-toggle="tab" data-bs-target="#consultas-pane"
+          type="button">
           <i class="bi bi-journal-plus me-1"></i>Consultas
         </button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" id="medicamentos-tab" data-bs-toggle="tab" data-bs-target="#medicamentos-pane" type="button">
+        <button class="nav-link" id="medicamentos-tab" data-bs-toggle="tab" data-bs-target="#medicamentos-pane"
+          type="button">
           <i class="bi bi-capsule me-1"></i>Medicamentos
         </button>
       </li>
@@ -60,10 +66,10 @@
     </ul>
 
     <div class="tab-content bg-white p-4 shadow-sm" id="gestionTabsContent">
-      
+
       <div class="tab-pane fade show active" id="consultas-pane">
         <h5 class="mb-3">Historial de Consultas</h5>
-        <div class="list-group">
+        <div class="list-group" id="listaConsultas">
           <a href="#" class="list-group-item list-group-item-action">
             <b>15/10/2025 - Dr. House (Traumatólogo)</b>
             <p class="mb-0 small">Diagnóstico: Manguito rotador. Recetó 10 sesiones de kinesiología.</p>
@@ -101,8 +107,9 @@
 
 
   <div class="modal fade" id="addModal" tabindex="-1">
-    <div class="modal-dialog modal-lg"> <div class="modal-content">
-        
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+
         <div class="modal-header">
           <h5 class="modal-title">Añadir Nuevo Registro</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -112,7 +119,7 @@
           <form>
             <div class="mb-3">
               <label class="form-label">Tipo de Registro</label>
-              <select class="form-select">
+              <select class="form-select" id="inputTipo">
                 <option selected>Seleccionar tipo...</option>
                 <option value="1">Consulta Médica</option>
                 <option value="2">Medicamento</option>
@@ -120,20 +127,20 @@
                 <option value="4">Tratamiento</option>
               </select>
             </div>
-            
+
             <div class="mb-3">
               <label class="form-label">Fecha</label>
-              <input type="date" class="form-control">
+              <input type="date" class="form-control" id="inputFecha">
             </div>
 
             <div class="mb-3">
               <label class="form-label">Nombre (Ej: Dr. House, Paracetamol, etc.)</label>
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" id="inputNombre">
             </div>
 
             <div class="mb-3">
               <label class="form-label">Notas / Diagnóstico / Indicaciones</label>
-              <textarea class="form-control" rows="3"></textarea>
+              <textarea class="form-control" rows="3" id="inputNotas"></textarea>
             </div>
 
             <div class="mb-3">
@@ -146,7 +153,7 @@
 
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</to>
-          <button type="button" class="btn btn-primary">Guardar Registro</button>
+            <button type="button" class="btn btn-primary" onclick="guardarNuevoRegistro()">Guardar Registro</button>
         </div>
 
       </div>
@@ -154,6 +161,51 @@
   </div>
 
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script>
+    function guardarNuevoRegistro() {
+      // 1. Capturar los valores que escribió el usuario
+      var tipo = document.getElementById('inputTipo').options[document.getElementById('inputTipo').selectedIndex].text;
+      var fecha = document.getElementById('inputFecha').value;
+      var nombre = document.getElementById('inputNombre').value;
+      var notas = document.getElementById('inputNotas').value;
+
+      // Validación simple: Si no hay nombre, no hacemos nada
+      if (nombre === "") {
+        alert("Por favor, escribe un nombre.");
+        return;
+      }
+
+      // 2. Crear el HTML del nuevo item (usando tus mismos estilos)
+      var nuevoItem = `
+      <a href="#" class="list-group-item list-group-item-action list-group-item-success">
+        <div class="d-flex w-100 justify-content-between">
+          <h6 class="mb-1"><b>${fecha} - ${nombre} (${tipo})</b></h6>
+          <small>Nuevo</small>
+        </div>
+        <p class="mb-0 small">${notas}</p>
+      </a>
+    `;
+
+      // 3. Insertar el nuevo item al principio de la lista
+      var lista = document.getElementById('listaConsultas');
+      lista.insertAdjacentHTML('afterbegin', nuevoItem);
+
+      // 4. Cerrar el modal (usando Bootstrap)
+      var modalElement = document.getElementById('addModal');
+      var modalInstance = bootstrap.Modal.getInstance(modalElement);
+      modalInstance.hide();
+
+      // 5. Limpiar el formulario
+      document.getElementById('inputNombre').value = "";
+      document.getElementById('inputNotas').value = "";
+
+      // 6. Mostrar mensaje de éxito (opcional)
+      alert("¡Registro guardado exitosamente en el historial!");
+    }
+  </script>
 </body>
+
 </html>
